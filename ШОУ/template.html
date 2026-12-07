@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Вход в игру — Хогвартс</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  
+  body, html {
+    width: 100%; height: 100%;
+    background-color: #000;
+    font-family: 'Cinzel', 'Times New Roman', serif;
+    overflow: hidden;
+  }
+
+  /* Контейнер для фона */
+  #bg-container {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+  }
+
+  /* Твоя гифка на весь экран */
+  #bg-gif {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Заполняет весь экран без искажений */
+    filter: brightness(0.85); /* Чуть затемняем, чтобы кнопка читалась */
+  }
+
+  /* Легкая виньетка по краям для киношности */
+  .vignette {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    background: radial-gradient(circle at center, transparent 30%, rgba(0,0,0,0.85) 100%);
+    pointer-events: none;
+  }
+
+  /* Центрирование кнопки */
+  .menu {
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* Стильная кнопка */
+  .start-btn {
+    position: relative;
+    padding: 20px 70px;
+    font-size: 32px;
+    font-weight: 700;
+    letter-spacing: 6px;
+    text-transform: uppercase;
+    color: #d4af37; /* Золотой цвет */
+    background: rgba(15, 5, 5, 0.75); /* Темный полупрозрачный фон */
+    border: 2px solid #7B0F0F; /* Алый цвет Гриффиндора */
+    border-radius: 4px;
+    cursor: pointer;
+    overflow: hidden;
+    transition: all 0.3s ease;
+    box-shadow: 0 0 20px rgba(123, 15, 15, 0.4);
+    text-shadow: 0 0 10px rgba(212, 175, 55, 0.5);
+    backdrop-filter: blur(4px); /* Размытие фона за кнопкой */
+  }
+
+  /* Эффект при наведении */
+  .start-btn:hover {
+    background: rgba(123, 15, 15, 0.8);
+    color: #fff;
+    border-color: #d4af37;
+    box-shadow: 0 0 40px rgba(212, 175, 55, 0.6);
+    text-shadow: 0 0 15px #d4af37;
+    transform: scale(1.05);
+  }
+
+  /* Анимированная полоска света, пробегающая по кнопке */
+  .start-btn::before {
+    content: '';
+    position: absolute;
+    top: 0; left: -100%;
+    width: 50%; height: 100%;
+    background: linear-gradient(to right, transparent, rgba(255,255,255,0.2), transparent);
+    transform: skewX(-25deg);
+    transition: left 0.7s ease;
+  }
+
+  .start-btn:hover::before {
+    left: 150%;
+  }
+
+  /* Текст под кнопкой */
+  .sub-text {
+    margin-top: 20px;
+    color: #aaa;
+    font-size: 14px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    animation: pulse 2s infinite alternate;
+  }
+
+  @keyframes pulse {
+    from { opacity: 0.4; }
+    to { opacity: 1; }
+  }
+
+  /* Анимация плавного появления меню при загрузке */
+  .fade-in {
+    animation: fadeInAnim 1.5s ease forwards;
+  }
+
+  @keyframes fadeInAnim {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Экран затемнения при нажатии на кнопку */
+  #fade-out-screen {
+    position: absolute;
+    inset: 0;
+    background: #000;
+    z-index: 10;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 1.5s ease;
+  }
+  #fade-out-screen.active {
+    opacity: 1;
+  }
+
+</style>
+</head>
+<body>
+
+  <!-- Слой 1: Твоя гифка -->
+  <div id="bg-container">
+    <!-- Я уже вставил сюда твое название файла -->
+    <img id="bg-gif" src="hogwarts_christmas_intro.gif" alt="Hogwarts">
+  </div>
+
+  <!-- Слой 2: Виньетка (затемнение по краям) -->
+  <div class="vignette"></div>
+
+  <!-- Слой 3: Меню с кнопкой -->
+  <div class="menu fade-in">
+    <button class="start-btn" id="startBtn">Начать</button>
+    <div class="sub-text">Пожалуйста, наденьте мантию</div>
+  </div>
+
+  <!-- Слой 4: Экран для плавного перехода -->
+  <div id="fade-out-screen"></div>
+
+<script>
+  const startBtn = document.getElementById('startBtn');
+  const fadeScreen = document.getElementById('fade-out-screen');
+
+  startBtn.addEventListener('click', () => {
+    // Запускаем эффект плавного затемнения экрана
+    fadeScreen.classList.add('active');
+    
+    // Через 1.5 секунды (когда экран потемнел) 
+    setTimeout(() => {
+      // Здесь можно сделать переход на следующую страницу. 
+      // Если у тебя есть файл intro.html, раскомментируй строку ниже:
+      
+      // window.location.href = 'intro.html'; 
+      
+      // Пока просто скрываем меню
+      document.querySelector('.menu').style.display = 'none';
+      
+      // Для теста: выводим сообщение, что вход выполнен
+      setTimeout(() => {
+          fadeScreen.style.background = 'transparent';
+          fadeScreen.style.pointerEvents = 'none';
+          alert("Вход выполнен! Тут может начинаться твое 3D-интро или игра.");
+      }, 500);
+
+    }, 1500);
+  });
+</script>
+
+</body>
+</html>
